@@ -1,9 +1,8 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseInterceptors } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseInterceptors, HttpException, HttpStatus } from '@nestjs/common';
 import { CampaignsService } from './campaigns.service';
 import { CreateCampaignDto } from './dto/create-campaign.dto';
 import { UpdateCampaignDto } from './dto/update-campaign.dto';
 import { IdempotencyInterceptor } from '../idempotency/idempotency.interceptor';
-
 @Controller('campaigns')
 export class CampaignsController {
   constructor(private readonly campaignsService: CampaignsService) {}
@@ -16,6 +15,7 @@ export class CampaignsController {
 
   @Get()
   findAll() {
+    //throw new HttpException('Forbidden', HttpStatus.FORBIDDEN);
     return this.campaignsService.findAll();
   }
 

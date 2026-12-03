@@ -6,7 +6,7 @@ import { tap, catchError } from 'rxjs/operators';
 
 @Injectable()
 export class IdempotencyInterceptor implements NestInterceptor {
-  private readonly tableName = process.env.IDEMPOTENCY_TABLE_NAME || 'IdempotencyKeys';
+  private readonly tableName = process.env.IDEMPOTENCY_TABLE_NAME;
 
   constructor(
     @Inject('DYNAMO_CLIENT') private readonly dynamo: DynamoDBDocumentClient,
@@ -53,7 +53,6 @@ export class IdempotencyInterceptor implements NestInterceptor {
         }
 
         if (Item?.status === 'COMPLETED') {
-          console.log('👀 👉🏽 ~  completed', "aquiii")
           
           // Devolvemos la respuesta guardada sin ejecutar el controlador
           return of(Item.response);
